@@ -8,6 +8,7 @@ on:
     paths:
       - "scenes.json"
       - "render.py"
+      - "generate_voice.py"
       - ".github/workflows/render.yml"
   workflow_dispatch:
 
