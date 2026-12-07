@@ -1,0 +1,51 @@
+{
+  "title": "Meera and the Evening Forest",
+  "fps": 24,
+  "characters": {
+    "meera": {
+      "skin": "#e9b08a", "hair": "#2a1a14", "shirt": "#e4572e",
+      "pants": "#2e4057", "dress": true, "hair_style": "long", "scale": 0.85
+    },
+    "dadu": {
+      "skin": "#d99a73", "hair": "#e8e8e8", "shirt": "#3d7ea6",
+      "pants": "#4a4a4a", "moustache": true, "scale": 1.05
+    }
+  },
+  "scenes": [
+    {
+      "lang": "hi",
+      "text": "बहुत समय पहले, एक छोटे से गाँव में मीरा नाम की एक लड़की रहती थी।",
+      "duration": 5,
+      "background": "day",
+      "elements": ["sun", "clouds", "trees", "house", "birds"],
+      "camera": {"zoom": [1.08, 1.18], "pan": 40},
+      "cast": [
+        {"id": "meera", "x": 640, "action": "wave", "mood": "happy", "speaking": true}
+      ]
+    },
+    {
+      "lang": "or",
+      "text": "ମୀରା ଏବଂ ତାଙ୍କ ଜେଜେବାପା ସନ୍ଧ୍ୟାବେଳେ ଜଙ୍ଗଲକୁ ଗଲେ।",
+      "duration": 5,
+      "background": "sunset",
+      "elements": ["sun", "clouds", "trees", "birds"],
+      "camera": {"zoom": [1.1, 1.2], "pan": -40},
+      "cast": [
+        {"id": "meera", "x": 520, "x_to": 760, "action": "walk", "mood": "happy"},
+        {"id": "dadu", "x": 680, "x_to": 920, "action": "walk", "mood": "happy"}
+      ]
+    },
+    {
+      "lang": "hi",
+      "text": "रात हुई तो आसमान में तारे चमकने लगे, और दोनों घर लौट आए।",
+      "duration": 5,
+      "background": "night",
+      "elements": ["moon", "stars", "trees", "house", "fireflies"],
+      "camera": {"zoom": [1.05, 1.15], "pan": 30},
+      "cast": [
+        {"id": "meera", "x": 560, "action": "idle", "mood": "happy"},
+        {"id": "dadu", "x": 820, "action": "idle", "mood": "happy", "speaking": true}
+      ]
+    }
+  ]
+}
