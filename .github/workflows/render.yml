@@ -1,0 +1,50 @@
+
+name: Render Story Video
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scenes.json"
+      - "render.py"
+      - ".github/workflows/render.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra libcairo2
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cairosvg
+
+      - name: Render videos
+        run: |
+          python render.py
+
+      - name: Upload rendered videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: story-videos
+          path: out/*.mp4
+          if-no-files-found: error
+          retention-days: 7
