@@ -370,10 +370,18 @@ def write_ass(path, fmt, scenes, starts, durs):
     for lang in langs:
         font = font_for(lang)
         print(f"  subtitle font for '{lang}': {font}")
-    lines.append(
+    
+        if lang == "hi":
+            lines.append(
+                f"Style: {lang},{font},{spec['font']},&H00FFFFFF,&H0000D7FF,&H00101010,&H99000000,"
+                f"-1,0,0,0,100,100,0,0,1,3,1,2,50,50,{spec['margin_v']},1"
+            )
+        else:
+            lines.append(
                 f"Style: {lang},{font},{spec['font']},&H0000D7FF,&H0000D7FF,&H00FFFFFF,&H99000000,"
                 f"1,0,0,0,100,100,0,0,3,2,2,2,50,50,{spec['margin_v']},1"
             )
+
     lines += ["", "[Events]",
               "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for s, st, d in zip(scenes, starts, durs):
