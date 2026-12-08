@@ -66,16 +66,38 @@ Generate Animation
 </div>
 </div>
 
+
 <script>
-function prepareStory(){
- const story=document.getElementById('story').value.trim();
- const status=document.getElementById('status');
- if(!story){
-  status.textContent="Please enter your story first.";
-  return;
- }
- status.textContent="Story received! Ready for the AI integration step.";
+function prepareStory() {
+  const story = document.getElementById("story").value.trim();
+  const status = document.getElementById("status");
+  const audio = document.getElementById("audio").files[0];
+  const images = document.getElementById("images").files;
+  const ratio = document.getElementById("ratio").value;
+
+  if (!story) {
+    status.textContent = "Please enter your story first.";
+    return;
+  }
+
+  if (!audio) {
+    status.textContent = "Please select your MP3 voiceover.";
+    return;
+  }
+
+  if (audio.type !== "audio/mpeg" &&
+      !audio.name.toLowerCase().endsWith(".mp3")) {
+    status.textContent = "Please select an MP3 file.";
+    return;
+  }
+
+  status.textContent =
+    "Story ready! Voiceover: " + audio.name +
+    " | Images: " + images.length +
+    " | Format: " + ratio +
+    ". Ready for the next processing step.";
 }
 </script>
+
 </body>
 </html>
