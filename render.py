@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Story video renderer with articulated 2D actions and prop timelines."""
+"""Story video renderer with articulated 2D actions and prop timelines.
+Scene elements may include stool_carried to attach the stool to the active
+character during a carry action; remove it to show the stool on the ground.
+"""
 import json, math, random, shutil, subprocess
 from pathlib import Path
 try:
@@ -80,6 +83,14 @@ def balloon_svg(t,x=1010,y=565):
     return f'<path d="M{x},{y+35+b:.1f} Q{x-18},{y+90+b:.1f} {x-8},930" stroke="#555" stroke-width="3" fill="none"/><ellipse cx="{x}" cy="{y+b:.1f}" rx="43" ry="55" fill="#ed3038"/><ellipse cx="{x-13}" cy="{y-19+b:.1f}" rx="10" ry="17" fill="#ff9b9b"/>'
 def stool_svg(t,x=680,y=1010,tilt=0):
     return f'<g transform="translate({x:.1f},{y:.1f}) rotate({tilt:.1f})"><rect x="-65" y="-95" width="130" height="18" rx="5" fill="#b87538"/><path d="M-52,-77 L-42,0 M52,-77 L42,0" stroke="#8b552b" stroke-width="13"/></g>'
+def carried_stool_svg(t,x,y,scale=0.62,tilt=12):
+    """Small stool held beside the character; follows the character position."""
+    sway=2.5*math.sin(t*5)
+    return (f'<g transform="translate({x:.1f},{y:.1f}) rotate({tilt+sway:.1f}) scale({scale})">'
+            '<rect x="-65" y="-95" width="130" height="18" rx="5" fill="#b87538"/>'
+            '<path d="M-52,-77 L-42,0 M52,-77 L42,0" stroke="#8b552b" stroke-width="13"/>'
+            '</g>')
+
 def helper_bird_svg(t,x=900,y=565):
     flap=24*math.sin(t*12)
     return f'<g transform="translate({x:.1f},{y:.1f})"><ellipse rx="30" ry="22" fill="#ffd34e"/><path d="M-5,0 Q-35,{-25-flap:.1f} -42,-5 Q-25,18 -5,8Z" fill="#f3ad32"/><circle cx="12" cy="-8" r="4" fill="#222"/><path d="M28,-2 L45,4 L28,9Z" fill="#f28c28"/><path d="M-12,18 L-15,29 M5,18 L8,29" stroke="#a66b25" stroke-width="3"/></g>'
@@ -136,7 +147,8 @@ def frame_svg(story,scene,fmt,t,dur):
     if "house" in els: parts.append(house_svg(t,pre))
     if "balloon" in els: parts.append(balloon_svg(t,prop_state(scene,p,"balloon_x",1010),prop_state(scene,p,"balloon_y",565)))
     if "balloon_held" in els: parts.append(balloon_svg(t,prop_state(scene,p,"held_balloon_x",760),prop_state(scene,p,"held_balloon_y",650)))
-    if "stool" in els: parts.append(stool_svg(t,prop_state(scene,p,"stool_x",680),prop_state(scene,p,"stool_y",1010),prop_state(scene,p,"stool_tilt",0)))
+    if "stool" in els and "stool_carried" not in els:
+        parts.append(stool_svg(t,prop_state(scene,p,"stool_x",680),prop_state(scene,p,"stool_y",1010),prop_state(scene,p,"stool_tilt",0)))
     if "helper_bird" in els: parts.append(helper_bird_svg(t,prop_state(scene,p,"bird_x",900),prop_state(scene,p,"bird_y",565)))
     for i,m in enumerate(scene.get("cast",[])):
         c=story["characters"][m["id"]]; x=lerp(m.get("x",650),m.get("x_to",m.get("x",650)),ease(p))
@@ -145,6 +157,11 @@ def frame_svg(story,scene,fmt,t,dur):
             if p>=item.get("start",0):
                 action=item.get("action",action); q=clamp((p-item.get("start",0))/max(.001,item.get("end",1)-item.get("start",0)))
         parts.append(character_svg(c,t,x,action,m.get("mood","happy"),m.get("speaking",False),m.get("face",1),i*.7,q))
+        if "stool_carried" in els and m.get("id") == scene.get("stool_carried_by", "chintu"):
+            # Keep the prop anchored to the character instead of animating it independently.
+            attach_x = x + (58 if m.get("face",1) >= 0 else -58)
+            attach_y = FEET_Y - 185
+            parts.append(carried_stool_svg(t, attach_x, attach_y))
     if "birds" in els: parts.append(birds_svg(t))
     if "fireflies" in els: parts.append(fireflies_svg(t))
     fade=max(0,1-t/FADE,(t-(dur-FADE))/FADE)
