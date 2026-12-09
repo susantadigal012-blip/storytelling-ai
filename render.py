@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Story video renderer with articulated 2D actions and prop timelines.
-Scene elements may include stool_carried to attach the stool to the active
-character during a carry action; remove it to show the stool on the ground.
+Scene elements may include stool_carried; stool_attach_start controls when
+the stool moves from the ground to the active character during the scene.
 """
 import json, math, random, shutil, subprocess
 from pathlib import Path
@@ -147,7 +147,11 @@ def frame_svg(story,scene,fmt,t,dur):
     if "house" in els: parts.append(house_svg(t,pre))
     if "balloon" in els: parts.append(balloon_svg(t,prop_state(scene,p,"balloon_x",1010),prop_state(scene,p,"balloon_y",565)))
     if "balloon_held" in els: parts.append(balloon_svg(t,prop_state(scene,p,"held_balloon_x",760),prop_state(scene,p,"held_balloon_y",650)))
-    if "stool" in els and "stool_carried" not in els:
+    # Before pickup, keep the stool on the ground. After the configured
+    # normalized scene time, attach it to Chintu while the carry action runs.
+    stool_attach_start = clamp(scene.get("stool_attach_start", 0.0))
+    stool_is_carried = "stool_carried" in els and p >= stool_attach_start
+    if "stool" in els and not stool_is_carried:
         parts.append(stool_svg(t,prop_state(scene,p,"stool_x",680),prop_state(scene,p,"stool_y",1010),prop_state(scene,p,"stool_tilt",0)))
     if "helper_bird" in els: parts.append(helper_bird_svg(t,prop_state(scene,p,"bird_x",900),prop_state(scene,p,"bird_y",565)))
     for i,m in enumerate(scene.get("cast",[])):
@@ -157,7 +161,7 @@ def frame_svg(story,scene,fmt,t,dur):
             if p>=item.get("start",0):
                 action=item.get("action",action); q=clamp((p-item.get("start",0))/max(.001,item.get("end",1)-item.get("start",0)))
         parts.append(character_svg(c,t,x,action,m.get("mood","happy"),m.get("speaking",False),m.get("face",1),i*.7,q))
-        if "stool_carried" in els and m.get("id") == scene.get("stool_carried_by", "chintu"):
+        if stool_is_carried and m.get("id") == scene.get("stool_carried_by", "chintu"):
             # Keep the prop anchored to the character instead of animating it independently.
             attach_x = x + (58 if m.get("face",1) >= 0 else -58)
             attach_y = FEET_Y - 185
