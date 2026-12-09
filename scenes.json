@@ -1,4 +1,3 @@
-
 {
   "title": "Chintu and the Red Balloon",
   "fps": 24,
@@ -17,9 +16,33 @@
       "text": "एक प्यारे से बगीचे में चिंटू खेल रहा था।",
       "duration": 4,
       "background": "day",
-      "elements": ["sun", "clouds", "trees", "birds"],
+      "elements": [
+        "sun",
+        "clouds",
+        "trees",
+        "birds"
+      ],
       "cast": [
-        {"id": "chintu", "x": 650, "action": "wave", "mood": "happy", "speaking": true}
+        {
+          "id": "chintu",
+          "x": 360,
+          "x_to": 700,
+          "action": "walk",
+          "mood": "happy",
+          "speaking": true,
+          "timeline": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "action": "walk"
+            },
+            {
+              "start": 0.72,
+              "end": 1.0,
+              "action": "wave"
+            }
+          ]
+        }
       ]
     },
     {
@@ -27,9 +50,52 @@
       "text": "तभी उसका लाल गुब्बारा उड़कर पेड़ की ऊँची डाल में अटक गया।",
       "duration": 4,
       "background": "day",
-      "elements": ["sun", "clouds", "trees", "balloon"],
+      "elements": [
+        "sun",
+        "clouds",
+        "trees",
+        "balloon"
+      ],
+      "props": {
+        "balloon_x": {
+          "from": 900,
+          "to": 1120,
+          "start": 0.0,
+          "end": 0.65
+        },
+        "balloon_y": {
+          "from": 780,
+          "to": 480,
+          "start": 0.0,
+          "end": 0.65
+        }
+      },
       "cast": [
-        {"id": "chintu", "x": 650, "action": "idle", "mood": "sad", "speaking": true}
+        {
+          "id": "chintu",
+          "x": 700,
+          "x_to": 700,
+          "action": "look",
+          "mood": "sad",
+          "speaking": true,
+          "timeline": [
+            {
+              "start": 0.0,
+              "end": 0.38,
+              "action": "look"
+            },
+            {
+              "start": 0.38,
+              "end": 0.72,
+              "action": "reach"
+            },
+            {
+              "start": 0.72,
+              "end": 1.0,
+              "action": "look"
+            }
+          ]
+        }
       ]
     },
     {
@@ -37,9 +103,58 @@
       "text": "चिंटू एक छोटा स्टूल लेकर आया और धीरे से उस पर चढ़ा।",
       "duration": 4,
       "background": "day",
-      "elements": ["sun", "clouds", "trees", "balloon", "stool"],
+      "elements": [
+        "sun",
+        "clouds",
+        "trees",
+        "balloon",
+        "stool"
+      ],
+      "props": {
+        "stool_x": {
+          "from": 1120,
+          "to": 700,
+          "start": 0.0,
+          "end": 0.72
+        },
+        "stool_y": {
+          "from": 1010,
+          "to": 1010,
+          "start": 0.0,
+          "end": 1.0
+        }
+      },
       "cast": [
-        {"id": "chintu", "x": 650, "action": "idle", "mood": "happy", "speaking": true}
+        {
+          "id": "chintu",
+          "x": 350,
+          "x_to": 700,
+          "action": "walk",
+          "mood": "happy",
+          "speaking": true,
+          "timeline": [
+            {
+              "start": 0.0,
+              "end": 0.42,
+              "action": "walk"
+            },
+            {
+              "start": 0.42,
+              "end": 0.62,
+              "action": "bend"
+            },
+            {
+              "start": 0.62,
+              "end": 0.82,
+              "action": "lift"
+            },
+            {
+              "start": 0.82,
+              "end": 1.0,
+              "action": "carry"
+            }
+          ]
+        }
       ]
     },
     {
@@ -47,9 +162,67 @@
       "text": "एक नन्ही चिड़िया ने गुब्बारे की डोरी उसकी ओर खींचने में मदद की।",
       "duration": 4,
       "background": "day",
-      "elements": ["sun", "clouds", "trees", "balloon", "stool", "helper_bird"],
+      "elements": [
+        "sun",
+        "clouds",
+        "trees",
+        "balloon",
+        "stool",
+        "helper_bird"
+      ],
+      "props": {
+        "stool_x": {
+          "from": 700,
+          "to": 700,
+          "start": 0.0,
+          "end": 1.0
+        },
+        "bird_x": {
+          "from": 1320,
+          "to": 790,
+          "start": 0.08,
+          "end": 0.82
+        },
+        "bird_y": {
+          "from": 430,
+          "to": 570,
+          "start": 0.08,
+          "end": 0.82
+        },
+        "balloon_x": {
+          "from": 1120,
+          "to": 850,
+          "start": 0.25,
+          "end": 0.85
+        },
+        "balloon_y": {
+          "from": 480,
+          "to": 610,
+          "start": 0.25,
+          "end": 0.85
+        }
+      },
       "cast": [
-        {"id": "chintu", "x": 650, "action": "wave", "mood": "happy", "speaking": true}
+        {
+          "id": "chintu",
+          "x": 700,
+          "x_to": 700,
+          "action": "climb",
+          "mood": "happy",
+          "speaking": true,
+          "timeline": [
+            {
+              "start": 0.0,
+              "end": 0.52,
+              "action": "climb"
+            },
+            {
+              "start": 0.52,
+              "end": 1.0,
+              "action": "reach"
+            }
+          ]
+        }
       ]
     },
     {
@@ -57,9 +230,47 @@
       "text": "चिंटू ने गुब्बारा पकड़ लिया और खुशी से मुस्कुराने लगा।",
       "duration": 3,
       "background": "day",
-      "elements": ["sun", "clouds", "trees", "balloon_held"],
+      "elements": [
+        "sun",
+        "clouds",
+        "trees",
+        "balloon_held"
+      ],
+      "props": {
+        "held_balloon_x": {
+          "from": 850,
+          "to": 770,
+          "start": 0.0,
+          "end": 0.6
+        },
+        "held_balloon_y": {
+          "from": 610,
+          "to": 650,
+          "start": 0.0,
+          "end": 0.6
+        }
+      },
       "cast": [
-        {"id": "chintu", "x": 650, "action": "wave", "mood": "happy", "speaking": true}
+        {
+          "id": "chintu",
+          "x": 700,
+          "x_to": 700,
+          "action": "reach",
+          "mood": "happy",
+          "speaking": true,
+          "timeline": [
+            {
+              "start": 0.0,
+              "end": 0.35,
+              "action": "grab"
+            },
+            {
+              "start": 0.35,
+              "end": 1.0,
+              "action": "celebrate"
+            }
+          ]
+        }
       ]
     }
   ]
