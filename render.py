@@ -194,7 +194,7 @@ def balloon_svg(t, held=False):
         'stroke="#555" stroke-width="3" fill="none"/>'
         f'<ellipse cx="{x}" cy="{y}" rx="43" ry="55" fill="#ed3038"/>'
         f'<ellipse cx="{x-13}" cy="{y-19}" rx="10" ry="17" fill="#ff9b9b"/>'
-    )---------------------------------------------------------------- characters
+    )
 def stool_svg(t):
     return (
         '<g transform="translate(680,1010)">'
