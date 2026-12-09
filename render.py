@@ -195,6 +195,13 @@ def balloon_svg(t, held=False):
         f'<ellipse cx="{x}" cy="{y}" rx="43" ry="55" fill="#ed3038"/>'
         f'<ellipse cx="{x-13}" cy="{y-19}" rx="10" ry="17" fill="#ff9b9b"/>'
     )---------------------------------------------------------------- characters
+def stool_svg(t):
+    return (
+        '<g transform="translate(680,1010)">'
+        '<rect x="-65" y="-95" width="130" height="18" rx="5" fill="#b87538"/>'
+        '<path d="M-52,-77 L-42,0 M52,-77 L42,0" stroke="#8b552b" stroke-width="13"/>'
+        '</g>'
+    )
 def character_svg(c, t, x, action, mood, speaking, face, phase):
     """One character, feet at (x, FEET_Y). Same function for every scene."""
     s = c.get("scale", 1.0)
