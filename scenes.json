@@ -1,50 +1,70 @@
+
 {
-  "title": "Meera and the Evening Forest",
+  "title": "Chintu and the Red Balloon",
   "fps": 24,
   "characters": {
-    "meera": {
-      "skin": "#e9b08a", "hair": "#2a1a14", "shirt": "#e4572e",
-      "pants": "#2e4057", "dress": true, "hair_style": "long", "scale": 0.85
-    },
-    "dadu": {
-      "skin": "#d99a73", "hair": "#e8e8e8", "shirt": "#3d7ea6",
-      "pants": "#4a4a4a", "moustache": true, "scale": 1.05
+    "chintu": {
+      "skin": "#f2bd91",
+      "hair": "#29201c",
+      "shirt": "#32a6d8",
+      "pants": "#f2c14e",
+      "scale": 0.85
     }
   },
   "scenes": [
     {
       "lang": "hi",
-      "text": "बहुत समय पहले, एक छोटे से गाँव में मीरा नाम की एक लड़की रहती थी।",
-      "duration": 5,
+      "text": "एक प्यारे से बगीचे में चिंटू खेल रहा था।",
+      "duration": 4,
       "background": "day",
-      "elements": ["sun", "clouds", "trees", "house", "birds"],
-      "camera": {"zoom": [1.08, 1.18], "pan": 40},
-      "cast": [
-        {"id": "meera", "x": 640, "action": "wave", "mood": "happy", "speaking": true}
-      ]
-    },
-    {
-      "lang": "or",
-      "text": "ମୀରା ଏବଂ ତାଙ୍କ ଜେଜେବାପା ସନ୍ଧ୍ୟାବେଳେ ଜଙ୍ଗଲକୁ ଗଲେ।",
-      "duration": 5,
-      "background": "sunset",
       "elements": ["sun", "clouds", "trees", "birds"],
-      "camera": {"zoom": [1.1, 1.2], "pan": -40},
+      "camera": {"zoom": [1.05, 1.12], "pan": 0},
       "cast": [
-        {"id": "meera", "x": 520, "x_to": 760, "action": "walk", "mood": "happy"},
-        {"id": "dadu", "x": 680, "x_to": 920, "action": "walk", "mood": "happy"}
+        {"id": "chintu", "x": 680, "action": "wave", "mood": "happy", "speaking": true}
       ]
     },
     {
       "lang": "hi",
-      "text": "रात हुई तो आसमान में तारे चमकने लगे, और दोनों घर लौट आए।",
-      "duration": 5,
-      "background": "night",
-      "elements": ["moon", "stars", "trees", "house", "fireflies"],
-      "camera": {"zoom": [1.05, 1.15], "pan": 30},
+      "text": "तभी उसका लाल गुब्बारा उड़कर पेड़ की ऊँची डाल में अटक गया।",
+      "duration": 4,
+      "background": "day",
+      "elements": ["sun", "clouds", "trees", "balloon"],
+      "camera": {"zoom": [1.08, 1.16], "pan": 25},
       "cast": [
-        {"id": "meera", "x": 560, "action": "idle", "mood": "happy"},
-        {"id": "dadu", "x": 820, "action": "idle", "mood": "happy", "speaking": true}
+        {"id": "chintu", "x": 680, "action": "idle", "mood": "sad", "speaking": true}
+      ]
+    },
+    {
+      "lang": "hi",
+      "text": "चिंटू एक छोटा स्टूल लेकर आया और धीरे से उस पर चढ़ा।",
+      "duration": 4,
+      "background": "day",
+      "elements": ["sun", "clouds", "trees", "balloon", "stool"],
+      "camera": {"zoom": [1.1, 1.18], "pan": -20},
+      "cast": [
+        {"id": "chintu", "x": 680, "action": "idle", "mood": "happy", "speaking": true}
+      ]
+    },
+    {
+      "lang": "hi",
+      "text": "एक नन्ही चिड़िया ने गुब्बारे की डोरी उसकी ओर खींचने में मदद की।",
+      "duration": 4,
+      "background": "day",
+      "elements": ["sun", "clouds", "trees", "balloon", "stool", "helper_bird"],
+      "camera": {"zoom": [1.12, 1.2], "pan": 20},
+      "cast": [
+        {"id": "chintu", "x": 680, "action": "idle", "mood": "happy", "speaking": true}
+      ]
+    },
+    {
+      "lang": "hi",
+      "text": "चिंटू ने गुब्बारा पकड़ लिया और खुशी से मुस्कुराने लगा।",
+      "duration": 3,
+      "background": "day",
+      "elements": ["sun", "clouds", "trees", "balloon_held"],
+      "camera": {"zoom": [1.08, 1.18], "pan": 0},
+      "cast": [
+        {"id": "chintu", "x": 680, "action": "wave", "mood": "happy", "speaking": true}
       ]
     }
   ]
