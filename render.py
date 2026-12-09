@@ -327,7 +327,7 @@ def frame_svg(story, scene, fmt, t, dur):
         parts.append(stool_svg(t))
 
     if "helper_bird" in els:
-    parts.append(helper_bird_svg(t))
+        parts.append(helper_bird_svg(t))
     for i, m in enumerate(scene.get("cast", [])):
         c = story["characters"][m["id"]]
         x = lerp(m["x"], m["x_to"], p) if "x_to" in m else m["x"]
