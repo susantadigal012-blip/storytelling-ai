@@ -202,6 +202,16 @@ def stool_svg(t):
         '<path d="M-52,-77 L-42,0 M52,-77 L42,0" stroke="#8b552b" stroke-width="13"/>'
         '</g>'
     )
+def helper_bird_svg(t):
+    return (
+        '<g transform="translate(900,565)">'
+        '<ellipse cx="0" cy="0" rx="30" ry="22" fill="#ffd34e"/>'
+        '<path d="M-5,0 Q-35,-25 -42,-5 Q-25,18 -5,8Z" fill="#f3ad32"/>'
+        '<circle cx="12" cy="-8" r="4" fill="#222"/>'
+        '<path d="M28,-2 L45,4 L28,9Z" fill="#f28c28"/>'
+        '<path d="M-12,18 L-15,29 M5,18 L8,29" stroke="#a66b25" stroke-width="3"/>'
+        '</g>'
+    )
 def character_svg(c, t, x, action, mood, speaking, face, phase):
     """One character, feet at (x, FEET_Y). Same function for every scene."""
     s = c.get("scale", 1.0)
