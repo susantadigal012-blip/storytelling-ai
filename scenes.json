@@ -108,7 +108,8 @@
         "clouds",
         "trees",
         "balloon",
-        "stool"
+        "stool",
+        "stool_carried"
       ],
       "props": {
         "stool_x": {
@@ -155,7 +156,9 @@
             }
           ]
         }
-      ]
+      ],
+      "stool_attach_start": 0.82,
+      "stool_carried_by": "chintu"
     },
     {
       "lang": "hi",
