@@ -187,7 +187,14 @@ def fireflies_svg(t):
     return out
 
 
-# ---------------------------------------------------------------- characters
+def balloon_svg(t, held=False):
+    x, y = (760, 650) if held else (1010, 565)
+    return (
+        f'<path d="M{x},{y+35} Q{x-18},{y+90} {x-8},930" '
+        'stroke="#555" stroke-width="3" fill="none"/>'
+        f'<ellipse cx="{x}" cy="{y}" rx="43" ry="55" fill="#ed3038"/>'
+        f'<ellipse cx="{x-13}" cy="{y-19}" rx="10" ry="17" fill="#ff9b9b"/>'
+    )---------------------------------------------------------------- characters
 def character_svg(c, t, x, action, mood, speaking, face, phase):
     """One character, feet at (x, FEET_Y). Same function for every scene."""
     s = c.get("scale", 1.0)
