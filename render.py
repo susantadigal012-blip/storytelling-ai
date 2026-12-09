@@ -318,13 +318,13 @@ def frame_svg(story, scene, fmt, t, dur):
     if "house" in els:
         parts.append(house_svg(t, pre))
     if "balloon" in els:
-    parts.append(balloon_svg(t))
+        parts.append(balloon_svg(t))
 
     if "balloon_held" in els:
-    parts.append(balloon_svg(t, held=True))
+        parts.append(balloon_svg(t, held=True))
 
     if "stool" in els:
-    parts.append(stool_svg(t))
+        parts.append(stool_svg(t))
 
     if "helper_bird" in els:
     parts.append(helper_bird_svg(t))
