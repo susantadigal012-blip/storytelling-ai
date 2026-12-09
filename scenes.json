@@ -4,10 +4,10 @@
   "fps": 24,
   "characters": {
     "chintu": {
-      "skin": "#f2bd91",
-      "hair": "#29201c",
-      "shirt": "#32a6d8",
-      "pants": "#f2c14e",
+      "skin": "#e9b08a",
+      "hair": "#2a1a14",
+      "shirt": "#3285d5",
+      "pants": "#3d4b65",
       "scale": 0.85
     }
   },
@@ -18,9 +18,8 @@
       "duration": 4,
       "background": "day",
       "elements": ["sun", "clouds", "trees", "birds"],
-      "camera": {"zoom": [1.05, 1.12], "pan": 0},
       "cast": [
-        {"id": "chintu", "x": 680, "action": "wave", "mood": "happy", "speaking": true}
+        {"id": "chintu", "x": 650, "action": "wave", "mood": "happy", "speaking": true}
       ]
     },
     {
@@ -29,9 +28,8 @@
       "duration": 4,
       "background": "day",
       "elements": ["sun", "clouds", "trees", "balloon"],
-      "camera": {"zoom": [1.08, 1.16], "pan": 25},
       "cast": [
-        {"id": "chintu", "x": 680, "action": "idle", "mood": "sad", "speaking": true}
+        {"id": "chintu", "x": 650, "action": "idle", "mood": "sad", "speaking": true}
       ]
     },
     {
@@ -40,9 +38,8 @@
       "duration": 4,
       "background": "day",
       "elements": ["sun", "clouds", "trees", "balloon", "stool"],
-      "camera": {"zoom": [1.1, 1.18], "pan": -20},
       "cast": [
-        {"id": "chintu", "x": 680, "action": "idle", "mood": "happy", "speaking": true}
+        {"id": "chintu", "x": 650, "action": "idle", "mood": "happy", "speaking": true}
       ]
     },
     {
@@ -51,9 +48,8 @@
       "duration": 4,
       "background": "day",
       "elements": ["sun", "clouds", "trees", "balloon", "stool", "helper_bird"],
-      "camera": {"zoom": [1.12, 1.2], "pan": 20},
       "cast": [
-        {"id": "chintu", "x": 680, "action": "idle", "mood": "happy", "speaking": true}
+        {"id": "chintu", "x": 650, "action": "wave", "mood": "happy", "speaking": true}
       ]
     },
     {
@@ -62,9 +58,8 @@
       "duration": 3,
       "background": "day",
       "elements": ["sun", "clouds", "trees", "balloon_held"],
-      "camera": {"zoom": [1.08, 1.18], "pan": 0},
       "cast": [
-        {"id": "chintu", "x": 680, "action": "wave", "mood": "happy", "speaking": true}
+        {"id": "chintu", "x": 650, "action": "wave", "mood": "happy", "speaking": true}
       ]
     }
   ]
