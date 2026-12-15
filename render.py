@@ -3,7 +3,7 @@
 Scene elements may include stool_carried; stool_attach_start controls when
 the stool moves from the ground to the active character during the scene.
 """
-import json, math, random, shutil, subprocess
+import base64, json, math, random, shutil, subprocess
 from pathlib import Path
 try:
     import cairosvg
@@ -131,6 +131,65 @@ def character_svg(c,t,x,action,mood,speaking,face,phase,q=0):
     flip=-1 if face<0 else 1
     return f'<g transform="translate({x:.1f},{FEET_Y-po["lift"]:.1f}) scale({s*flip:.3f},{s:.3f})"><ellipse rx="72" ry="13" cy="3" fill="#000" opacity=".18"/><g transform="rotate({po["tilt"]:.1f},0,-180) translate(0,{po["bob"]:.1f})">{legs}{body}{arms}{head}</g></g>'
 
+_SPRITE_CACHE = {}
+
+def sprite_character_svg(c, t, x, action, mood, speaking, face, phase, q=0):
+    """Use the uploaded transparent Chintu pose PNG matching the action; otherwise use vector rig."""
+    folder = c.get("sprite_dir")
+    if not folder:
+        return character_svg(c,t,x,action,mood,speaking,face,phase,q)
+
+    # Match renderer actions to the exact filenames in the uploaded Chintu pose pack.
+    # The current pack contains one prepared transparent PNG per action.
+    pose_files = {
+        "idle": "idle.png",
+        "walk": "walk.png",
+        "run": "run.png",
+        "talk": "talk.png",
+        "wave": "talk.png",
+        "look": "look_up.png",
+        "look_up": "look_up.png",
+        "bend": "bend_pick.png",
+        "pick_up": "bend_pick.png",
+        "lift": "lift.png",
+        "carry": "carry.png",
+        "place": "place.png",
+        "climb": "climb_on_stool.png",
+        "climb_on_stool": "climb_on_stool.png",
+        "stand_on_stool": "stand_on_stool.png",
+        "reach": "reach.png",
+        "grab": "get_balloon.png",
+        "get_balloon": "get_balloon.png",
+        "celebrate": "celebrate.png",
+        "with_bird": "with_bird.png",
+    }
+    name = pose_files.get(action, "idle.png")
+    path = (ROOT / folder / name).resolve()
+    try:
+        path.relative_to(ROOT.resolve())
+    except ValueError:
+        return character_svg(c,t,x,action,mood,speaking,face,phase,q)
+    if not path.is_file():
+        # Missing action art safely falls back to the neutral PNG, then vector rig.
+        path = (ROOT / folder / "idle.png").resolve()
+        if not path.is_file():
+            return character_svg(c,t,x,action,mood,speaking,face,phase,q)
+
+    key = str(path)
+    if key not in _SPRITE_CACHE:
+        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+        _SPRITE_CACHE[key] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    scale = float(c.get("scale", 1))
+    w = float(c.get("sprite_width", 400)) * scale
+    h = float(c.get("sprite_height", 600)) * scale
+    left = x - w / 2
+    top = FEET_Y - h
+    flip = -1 if face < 0 else 1
+    transform = f"translate({2*x:.1f},0) scale(-1,1)" if flip < 0 else ""
+    return (f'<g transform="{transform}"><image href="{_SPRITE_CACHE[key]}" '
+            f'x="{left:.1f}" y="{top:.1f}" width="{w:.1f}" height="{h:.1f}" '
+            'preserveAspectRatio="xMidYMax meet"/></g>')
+
 def viewbox(fmt,scene,p):
     bx,by,bw,bh=FORMATS[fmt]["view"]; cam=scene.get("camera",{}); z=lerp(*cam.get("zoom",[1,1]),ease(p)); w,h=bw/z,bh/z
     x=bx+(bw-w)/2+cam.get("pan",0)*(p-.5); y=by+(bh-h)/2
@@ -160,7 +219,7 @@ def frame_svg(story,scene,fmt,t,dur):
         for item in m.get("timeline",[]):
             if p>=item.get("start",0):
                 action=item.get("action",action); q=clamp((p-item.get("start",0))/max(.001,item.get("end",1)-item.get("start",0)))
-        parts.append(character_svg(c,t,x,action,m.get("mood","happy"),m.get("speaking",False),m.get("face",1),i*.7,q))
+        parts.append(sprite_character_svg(c,t,x,action,m.get("mood","happy"),m.get("speaking",False),m.get("face",1),i*.7,q))
         if stool_is_carried and m.get("id") == scene.get("stool_carried_by", "chintu"):
             # Keep the prop anchored to the character instead of animating it independently.
             attach_x = x + (58 if m.get("face",1) >= 0 else -58)
