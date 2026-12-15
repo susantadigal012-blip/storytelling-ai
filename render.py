@@ -133,62 +133,61 @@ def character_svg(c,t,x,action,mood,speaking,face,phase,q=0):
 
 _SPRITE_CACHE = {}
 
-def sprite_character_svg(c, t, x, action, mood, speaking, face, phase, q=0):
-    """Use the uploaded transparent Chintu pose PNG matching the action; otherwise use vector rig."""
+def sprite_character_svg(c, t, x, action, mood, speaking, face, phase, q=0,
+                        previous_action=None, blend=1.0):
+    """Render the matching transparent pose; briefly crossfade between timeline poses."""
     folder = c.get("sprite_dir")
     if not folder:
         return character_svg(c,t,x,action,mood,speaking,face,phase,q)
 
-    # Match renderer actions to the exact filenames in the uploaded Chintu pose pack.
-    # The current pack contains one prepared transparent PNG per action.
     pose_files = {
-        "idle": "idle.png",
-        "walk": "walk.png",
-        "run": "run.png",
-        "talk": "talk.png",
-        "wave": "talk.png",
-        "look": "look_up.png",
-        "look_up": "look_up.png",
-        "bend": "bend_pick.png",
-        "pick_up": "bend_pick.png",
-        "lift": "lift.png",
-        "carry": "carry.png",
-        "place": "place.png",
-        "climb": "climb_on_stool.png",
-        "climb_on_stool": "climb_on_stool.png",
-        "stand_on_stool": "stand_on_stool.png",
-        "reach": "reach.png",
-        "grab": "get_balloon.png",
-        "get_balloon": "get_balloon.png",
-        "celebrate": "celebrate.png",
-        "with_bird": "with_bird.png",
+        "idle": "idle.png", "walk": "walk.png", "run": "run.png",
+        "talk": "talk.png", "wave": "talk.png",
+        "look": "look_up.png", "look_up": "look_up.png",
+        "bend": "bend_pick.png", "pick_up": "bend_pick.png",
+        "lift": "lift.png", "carry": "carry.png", "place": "place.png",
+        "climb": "climb_on_stool.png", "climb_on_stool": "climb_on_stool.png",
+        "stand_on_stool": "stand_on_stool.png", "reach": "reach.png",
+        "grab": "get_balloon.png", "get_balloon": "get_balloon.png",
+        "celebrate": "celebrate.png", "with_bird": "with_bird.png",
     }
-    name = pose_files.get(action, "idle.png")
-    path = (ROOT / folder / name).resolve()
-    try:
-        path.relative_to(ROOT.resolve())
-    except ValueError:
-        return character_svg(c,t,x,action,mood,speaking,face,phase,q)
-    if not path.is_file():
-        # Missing action art safely falls back to the neutral PNG, then vector rig.
-        path = (ROOT / folder / "idle.png").resolve()
-        if not path.is_file():
-            return character_svg(c,t,x,action,mood,speaking,face,phase,q)
 
-    key = str(path)
-    if key not in _SPRITE_CACHE:
-        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-        _SPRITE_CACHE[key] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
-    scale = float(c.get("scale", 1))
-    w = float(c.get("sprite_width", 400)) * scale
-    h = float(c.get("sprite_height", 600)) * scale
-    left = x - w / 2
-    top = FEET_Y - h
-    flip = -1 if face < 0 else 1
-    transform = f"translate({2*x:.1f},0) scale(-1,1)" if flip < 0 else ""
-    return (f'<g transform="{transform}"><image href="{_SPRITE_CACHE[key]}" '
-            f'x="{left:.1f}" y="{top:.1f}" width="{w:.1f}" height="{h:.1f}" '
-            'preserveAspectRatio="xMidYMax meet"/></g>')
+    def image_for(which):
+        name = pose_files.get(which, "idle.png")
+        path = (ROOT / folder / name).resolve()
+        try:
+            path.relative_to(ROOT.resolve())
+        except ValueError:
+            return None
+        if not path.is_file():
+            path = (ROOT / folder / "idle.png").resolve()
+            if not path.is_file():
+                return None
+        key = str(path)
+        if key not in _SPRITE_CACHE:
+            _SPRITE_CACHE[key] = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+        scale = float(c.get("scale", 1.5))
+        w = float(c.get("sprite_width", 400)) * scale
+        h = float(c.get("sprite_height", 600)) * scale
+        float_y = -2.5 * math.sin((t + phase) * 5.0)
+        left = x - w / 2
+        top = FEET_Y - h + float_y
+        flip = -1 if face < 0 else 1
+        transform = f"translate({2*x:.1f},0) scale(-1,1)" if flip < 0 else ""
+        return (f'<g transform="{transform}"><image href="{_SPRITE_CACHE[key]}" '
+                f'x="{left:.1f}" y="{top:.1f}" width="{w:.1f}" height="{h:.1f}" '
+                'preserveAspectRatio="xMidYMax meet"/></g>')
+
+    current = image_for(action)
+    if current is None:
+        return character_svg(c,t,x,action,mood,speaking,face,phase,q)
+    if previous_action and previous_action != action and blend < 1.0:
+        previous = image_for(previous_action)
+        if previous:
+            b = clamp(blend)
+            return (f'<g opacity="{1-b:.3f}">{previous}</g>'
+                    f'<g opacity="{b:.3f}">{current}</g>')
+    return current
 
 def viewbox(fmt,scene,p):
     bx,by,bw,bh=FORMATS[fmt]["view"]; cam=scene.get("camera",{}); z=lerp(*cam.get("zoom",[1,1]),ease(p)); w,h=bw/z,bh/z
@@ -215,13 +214,18 @@ def frame_svg(story,scene,fmt,t,dur):
     if "helper_bird" in els: parts.append(helper_bird_svg(t,prop_state(scene,p,"bird_x",900),prop_state(scene,p,"bird_y",565)))
     for i,m in enumerate(scene.get("cast",[])):
         c=story["characters"][m["id"]]; x=lerp(m.get("x",650),m.get("x_to",m.get("x",650)),ease(p))
-        action=m.get("action","idle"); q=p
-        for item in m.get("timeline",[]):
+        action=m.get("action","idle"); q=p; previous_action=None; blend=1.0
+        timeline=m.get("timeline",[])
+        for j,item in enumerate(timeline):
             if p>=item.get("start",0):
-                action=item.get("action",action); q=clamp((p-item.get("start",0))/max(.001,item.get("end",1)-item.get("start",0)))
-        parts.append(sprite_character_svg(c,t,x,action,m.get("mood","happy"),m.get("speaking",False),m.get("face",1),i*.7,q))
-        if stool_is_carried and m.get("id") == scene.get("stool_carried_by", "chintu"):
-            # Keep the prop anchored to the character instead of animating it independently.
+                previous_action = (timeline[j-1].get("action",m.get("action","idle")) if j>0 else m.get("action","idle"))
+                action=item.get("action",action)
+                q=clamp((p-item.get("start",0))/max(.001,item.get("end",1)-item.get("start",0)))
+                # 0.18 of each new action is a short visual crossfade from the previous pose.
+                blend=ease(q/0.18) if j>0 else 1.0
+        parts.append(sprite_character_svg(c,t,x,action,m.get("mood","happy"),m.get("speaking",False),m.get("face",1),i*.7,q,previous_action,blend))
+        if stool_is_carried and m.get("id") == scene.get("stool_carried_by", "chintu") and not c.get("sprite_dir"):
+            # Vector fallback needs a separate carried stool; the carry PNG already includes it.
             attach_x = x + (58 if m.get("face",1) >= 0 else -58)
             attach_y = FEET_Y - 185
             parts.append(carried_stool_svg(t, attach_x, attach_y))
@@ -283,6 +287,11 @@ def main():
     if not scenes: raise SystemExit("scenes.json has no scenes")
     audio=AUDIO if AUDIO.exists() else None
     print(f"Using audio: {audio}" if audio else "No input/voiceover.mp3 found; rendering silent audio.")
+    for cid, cfg in story.get("characters", {}).items():
+        folder = ROOT / cfg.get("sprite_dir", "")
+        print(f"Sprite inventory for {cid} ({folder}):")
+        for filename in ("idle.png", "walk.png", "run.png", "talk.png", "look_up.png", "bend_pick.png", "lift.png", "carry.png", "place.png", "climb_on_stool.png", "stand_on_stool.png", "reach.png", "get_balloon.png", "celebrate.png", "with_bird.png"):
+            print(f"  {filename}: {'FOUND' if (folder / filename).is_file() else 'MISSING'}")
     durs=scene_durations(scenes,audio); OUT.mkdir(exist_ok=True)
     for fmt in ("16x9","9x16"): print(f"Rendering {fmt}..."); render_format(story,fmt,scenes,durs,audio)
 if __name__=="__main__": main()
