@@ -7,7 +7,7 @@
       "hair": "#2a1a14",
       "shirt": "#3285d5",
       "pants": "#3d4b65",
-      "scale": 0.85,
+      "scale": 1.5,
       "sprite_dir": "assets/characters/chintu",
       "sprite_width": 400,
       "sprite_height": 600
@@ -28,7 +28,7 @@
       "cast": [
         {
           "id": "chintu",
-          "x": 360,
+          "x": 500,
           "x_to": 700,
           "action": "walk",
           "mood": "happy",
@@ -173,16 +173,9 @@
         "clouds",
         "trees",
         "balloon",
-        "stool",
         "helper_bird"
       ],
       "props": {
-        "stool_x": {
-          "from": 700,
-          "to": 700,
-          "start": 0.0,
-          "end": 1.0
-        },
         "bird_x": {
           "from": 1320,
           "to": 790,
@@ -225,7 +218,7 @@
             {
               "start": 0.52,
               "end": 1.0,
-              "action": "reach"
+              "action": "stand_on_stool"
             }
           ]
         }
@@ -239,23 +232,9 @@
       "elements": [
         "sun",
         "clouds",
-        "trees",
-        "balloon_held"
+        "trees"
       ],
-      "props": {
-        "held_balloon_x": {
-          "from": 850,
-          "to": 770,
-          "start": 0.0,
-          "end": 0.6
-        },
-        "held_balloon_y": {
-          "from": 610,
-          "to": 650,
-          "start": 0.0,
-          "end": 0.6
-        }
-      },
+      "props": {},
       "cast": [
         {
           "id": "chintu",
