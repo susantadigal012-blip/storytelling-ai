@@ -1,0 +1,1 @@
+Chintu transparent pose assets. 15 individually cropped 512x512 RGBA PNGs. Each pose includes any prop shown in that panel (stool, balloon, bird). Verify visual consistency before integrating into the renderer.

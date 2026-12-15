@@ -1,0 +1,131 @@
+{
+  "character": "Chintu",
+  "format": "transparent PNG",
+  "source": "Generated consistent 15-pose reference sheet",
+  "canvas": [
+    512,
+    512
+  ],
+  "poses": [
+    {
+      "name": "idle",
+      "file": "idle.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "talk",
+      "file": "talk.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "walk",
+      "file": "walk.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "run",
+      "file": "run.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "celebrate",
+      "file": "celebrate.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "look_up",
+      "file": "look_up.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "bend_pick",
+      "file": "bend_pick.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "lift",
+      "file": "lift.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "carry",
+      "file": "carry.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "place",
+      "file": "place.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "climb_on_stool",
+      "file": "climb_on_stool.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "stand_on_stool",
+      "file": "stand_on_stool.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "reach",
+      "file": "reach.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "get_balloon",
+      "file": "get_balloon.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "with_bird",
+      "file": "with_bird.png",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ]
+}
